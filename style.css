@@ -453,7 +453,7 @@ header.site nav a:hover { opacity: 1; text-decoration: none; }
 }
 @media (max-width: 540px) {
   .yanimdaki-card { flex-direction: column; align-items: center; text-align: center; gap: 1rem; }
-  .yanimdaki-foto { width: 80px; height: 80px; }
+  .yanimdaki-foto { width: 80px; height: 80px; float: none; display: block; margin: 0 auto 0.75rem; }
 }
 
 /* ===== KURUM LOGOSU (inline) ===== */
@@ -1806,10 +1806,18 @@ body.page .dogrudan-iletisim h2 {
 
 /* Adıyla Destek Veren — mini kart yatay (LinkedIn ikon sağ üst) */
 .aday-mini-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
 }
+/* Telefon: bu blok yukaridaki 800/500px kurallarini eziyordu (5 Ara 2026 duzeltmesi) */
+@media (max-width: 800px) {
+  .aday-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+  .aday-mini-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .aday-mini-card {
+  min-width: 0;
   align-items: center;
   gap: 0.55rem;
   padding: 0.55rem 0.7rem;
